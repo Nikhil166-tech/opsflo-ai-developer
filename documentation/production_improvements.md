@@ -2,9 +2,15 @@
 
 ## Task 2 — MCP Server + Tool Integration
 
-1. **Database & Query Parsing:** Replace SQLite with PostgreSQL under a dedicated read-only database role, and swap regex validation for a full SQL AST parser (e.g., `sqlglot`) to safely handle subqueries, CTEs, and aliases.
-2. **Remote Transport & Auth:** Move from local `stdio` to Streamable HTTP / TLS with OAuth 2.0 / bearer tokens and per-user role-based access control (RBAC) for tools.
-3. **Observability & Auditing:** Emit structured JSON logs to a centralized collector (OpenTelemetry / Datadog) capturing latency, tool error rates, token usage, and user identity—with PII/secret redaction.
-4. **Rate Limiting & Timeouts:** Enforce per-client query timeouts, max concurrency, and SQL statement execution timeouts to prevent expensive full-table scans.
-5. **Expanded Knowledge Sources:** Back the file tool with object storage (S3/GCS) and versioned document metadata instead of a local folder.
-6. **Automated Evaluation:** Add end-to-end eval suites testing LLM tool-selection accuracy and prompt-injection resistance across adversarial inputs.
+1. **Database & SQL Parsing:** Move to PostgreSQL with a dedicated read-only role and replace regex SQL checks with a full SQL AST parser (e.g., `sqlglot`) to safely support CTEs and complex joins.
+2. **Remote Transport & Auth:** Upgrade from local `stdio` to Streamable HTTP over TLS with OAuth 2.0 / bearer tokens and per-user RBAC.
+3. **Observability & Limits:** Add OpenTelemetry tracing, query timeouts, concurrency caps, and centralized audit logging.
+4. **Object Storage:** Back the file tool with S3/GCS and versioned document metadata instead of a local folder.
+
+## Task 5 — Structured Tool Calling & Function Execution
+
+1. **Retry & Self-Correction Loop:** Feed Pydantic `ValidationError` details back to the LLM (bounded retries) so it can fix malformed arguments or ask the user for missing fields naturally.
+2. **Idempotency & Permissions:** Add per-tool authorization scopes, rate limits, and idempotency keys before adding state-changing tools.
+3. **Structured Logging Backend:** Replace the local JSON file with append-only JSONL or a database/log pipeline to avoid race conditions under concurrent requests.
+4. **Eval Suite:** Run automated regression evaluations measuring tool-selection accuracy, argument fidelity, and refusal rate on unrelated or adversarial prompts.
+5. **Abstractive Summarization:** Optionally swap or augment `generate_summary` with a grounded LLM call for long multi-page maintenance logs.
