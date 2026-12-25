@@ -1,0 +1,5 @@
+# Root convenience dependencies (see per-task requirements.txt for isolated installs)
+mcp>=2.0.0
+openai>=1.60.0
+python-dotenv>=1.0.1
+pydantic>=2.10.0
