@@ -89,23 +89,26 @@ async def run_query_with_mcp(
                     final_answer = decision.content or ""
                     break
 
-                messages.append(
-                    {
-                        "role": "assistant",
-                        "content": decision.content or "",
-                        "tool_calls": [
-                            {
-                                "id": call["id"],
-                                "type": "function",
-                                "function": {
-                                    "name": call["name"],
-                                    "arguments": json.dumps(call["arguments"]),
-                                },
-                            }
-                            for call in decision.tool_calls
-                        ],
-                    }
-                )
+                if decision.raw_message is not None:
+                    messages.append(decision.raw_message)
+                else:
+                    messages.append(
+                        {
+                            "role": "assistant",
+                            "content": decision.content or "",
+                            "tool_calls": [
+                                {
+                                    "id": call["id"],
+                                    "type": "function",
+                                    "function": {
+                                        "name": call["name"],
+                                        "arguments": json.dumps(call["arguments"]),
+                                    },
+                                }
+                                for call in decision.tool_calls
+                            ],
+                        }
+                    )
 
                 for call in decision.tool_calls:
                     tool_name = call["name"]

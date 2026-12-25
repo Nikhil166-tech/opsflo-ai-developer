@@ -6,12 +6,13 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 SYSTEM_PROMPT = (
     "You are an OpsFlo industrial maintenance assistant connected to an MCP server. "
@@ -30,6 +31,7 @@ class LLMDecision:
     content: str | None
     tool_calls: list[dict[str, Any]]
     mode: str
+    raw_message: dict[str, Any] | None = None
 
 
 def mcp_tools_to_openai_tools(mcp_tools: list[Any]) -> list[dict[str, Any]]:
@@ -78,7 +80,7 @@ class LLMHandler:
             return
 
         if gemini_key and not gemini_key.startswith("your_"):
-            self.model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+            self.model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
             self.client = OpenAI(
                 api_key=gemini_key,
                 base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
@@ -101,13 +103,16 @@ class LLMHandler:
             return self._demo_route(messages)
 
         assert self.client is not None
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=messages,
-            tools=openai_tools,
-            tool_choice="auto",
-            temperature=0,
-        )
+        request_kwargs: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "tools": openai_tools,
+            "tool_choice": "auto",
+        }
+        if self.provider != "gemini":
+            request_kwargs["temperature"] = 0
+
+        response = self.client.chat.completions.create(**request_kwargs)
         msg = response.choices[0].message
         tool_calls: list[dict[str, Any]] = []
         if msg.tool_calls:
@@ -124,7 +129,12 @@ class LLMHandler:
                     }
                 )
 
-        return LLMDecision(content=msg.content, tool_calls=tool_calls, mode=self.provider)
+        return LLMDecision(
+            content=msg.content,
+            tool_calls=tool_calls,
+            mode=self.provider,
+            raw_message=msg.model_dump(exclude_none=True),
+        )
 
     def _demo_route(self, messages: list[dict[str, Any]]) -> LLMDecision:
         """Deterministic offline router used only when --demo is passed explicitly."""
