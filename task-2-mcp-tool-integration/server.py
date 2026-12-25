@@ -9,7 +9,6 @@ from typing import Any
 
 from mcp.server.mcpserver import MCPServer
 
-# Ensure local modules resolve cleanly when launched via stdio from any working directory.
 PROJECT_DIR = Path(__file__).resolve().parent
 if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
@@ -52,7 +51,7 @@ def sql_query(query: str) -> str:
         return _format_response({"ok": True, "tool": "sql_query", "result": result})
     except (ValueError, FileNotFoundError) as exc:
         return _format_error("sql_query", exc)
-    except Exception as exc:  # pragma: no cover - defensive runtime guard
+    except Exception as exc:
         return _format_error("sql_query", exc)
 
 
@@ -68,7 +67,7 @@ def read_file(file_path: str) -> str:
         return _format_response({"ok": True, "tool": "read_file", "result": result})
     except (ValueError, FileNotFoundError) as exc:
         return _format_error("read_file", exc)
-    except Exception as exc:  # pragma: no cover - defensive runtime guard
+    except Exception as exc:
         return _format_error("read_file", exc)
 
 
@@ -83,14 +82,13 @@ def calculate_downtime_cost(hours: float, cost_per_hour: float, currency: str = 
         return _format_response({"ok": True, "tool": "calculate_downtime_cost", "result": result})
     except ValueError as exc:
         return _format_error("calculate_downtime_cost", exc)
-    except Exception as exc:  # pragma: no cover - defensive runtime guard
+    except Exception as exc:
         return _format_error("calculate_downtime_cost", exc)
 
 
 if __name__ == "__main__":
-    # Guarantee the sample database exists before accepting client tool calls.
     init_database()
-    # Expose available files in stderr only (stdout is reserved for MCP JSON-RPC frames).
+    # Log to stderr because stdout carries MCP stdio messages.
     available = ", ".join(list_approved_files())
     print(f"[OpsFlo MCP Server] Ready. Approved files: {available}", file=sys.stderr)
     mcp.run(transport="stdio")

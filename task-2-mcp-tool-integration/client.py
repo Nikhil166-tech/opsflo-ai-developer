@@ -68,7 +68,6 @@ async def run_query_with_mcp(
         async with ClientSession(read_stream, write_stream) as session:
             await session.initialize()
 
-            # Dynamically discover tools and schemas exposed by the MCP server.
             tools_response = await session.list_tools()
             discovered_tools = tools_response.tools
             openai_tools = mcp_tools_to_openai_tools(discovered_tools)

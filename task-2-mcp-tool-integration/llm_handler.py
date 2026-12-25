@@ -53,11 +53,7 @@ def mcp_tools_to_openai_tools(mcp_tools: list[Any]) -> list[dict[str, Any]]:
 
 
 class LLMHandler:
-    """Handles tool selection using OpenAI-compatible APIs (OpenAI, Gemini, Groq, Ollama).
-
-    If no API key is configured and demo mode is enabled, falls back to a clearly marked
-    deterministic router so reviewers can still test the full MCP stdio loop offline.
-    """
+    """Connects to OpenAI-compatible APIs or Google Gemini, with a simple --demo fallback."""
 
     def __init__(self, demo_mode: bool = False) -> None:
         self.demo_mode = demo_mode
