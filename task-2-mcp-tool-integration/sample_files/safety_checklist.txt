@@ -1,0 +1,7 @@
+# Machine Safety Checklist (Pre-Shift)
+
+1. Confirm all protective guards and enclosures are securely fastened.
+2. Verify Lockout/Tagout (LOTO) kits are stocked and accessible at Panel A and Panel B.
+3. Inspect floor around hydraulic pumps for oil leaks or slip hazards.
+4. Check cooling fan airflow vents for dust blockage.
+5. Confirm warning beacons and audible alarms respond to the self-test button.

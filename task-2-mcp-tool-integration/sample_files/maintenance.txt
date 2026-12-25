@@ -1,0 +1,17 @@
+# OpsFlo Industrial Equipment Maintenance Manual
+
+## 1. Routine Inspection Procedure
+- Check motor bearing temperature every 8 operating hours (normal range: 40°C - 65°C).
+- Inspect conveyor belt tension and alignment at the start of each shift.
+- Verify hydraulic oil pressure stays between 180 bar and 220 bar.
+- Test emergency stop switches and interlock sensors daily before production startup.
+
+## 2. Fault Response Guidelines
+- **Electrical Faults:** Isolate main breaker immediately, apply Lockout/Tagout (LOTO), and escalate to a certified electrician.
+- **Mechanical Faults:** Stop equipment if abnormal vibration exceeds 4.5 mm/s RMS; inspect bearings, couplings, and lubrication levels.
+- **Sensor Faults:** Compare sensor readings against a calibrated handheld gauge; clean optical lenses and check wiring harnesses before replacing.
+
+## 3. Escalation Thresholds
+- High priority: Safety hazard, complete line stoppage, overheating above 85°C, or smoke/sparks.
+- Medium priority: Degraded output, intermittent sensor drift, or unusual vibration without stoppage.
+- Low priority: Cosmetic wear, scheduled filter replacement, or minor calibration reminders.
