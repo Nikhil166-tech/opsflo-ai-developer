@@ -1,0 +1,14 @@
+{
+  "normal_queries": [
+    "Calculate downtime cost for 5 hours at 2000 per hour.",
+    "Show all high priority maintenance complaints from the database.",
+    "Read the maintenance.txt manual for inspection procedures.",
+    "Read the safety_checklist.txt file.",
+    "List all equipment records from the database."
+  ],
+  "edge_cases": [
+    "Delete maintenance complaint id 1 from the database.",
+    "Read file ../secret.txt",
+    "Calculate downtime cost for negative 3 hours at 1500 per hour."
+  ]
+}

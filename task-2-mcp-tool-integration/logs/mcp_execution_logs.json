@@ -1,0 +1,166 @@
+[
+  {
+    "timestamp": "2026-12-25T08:45:52.440302+00:00",
+    "mode": "demo",
+    "user_query": "Calculate downtime cost for 5 hours at 2000 per hour.",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "calculate_downtime_cost",
+        "arguments": {
+          "hours": 5.0,
+          "cost_per_hour": 2000.0,
+          "currency": "INR"
+        },
+        "output": "{\n  \"ok\": true,\n  \"tool\": \"calculate_downtime_cost\",\n  \"result\": {\n    \"hours\": 5.0,\n    \"cost_per_hour\": 2000.0,\n    \"currency\": \"INR\",\n    \"total_cost\": 10000.0,\n    \"formula\": \"5.0 * 2000.0 = 10000.0 INR\"\n  }\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": true,\n  \"tool\": \"calculate_downtime_cost\",\n  \"result\": {\n    \"hours\": 5.0,\n    \"cost_per_hour\": 2000.0,\n    \"currency\": \"INR\",\n    \"total_cost\": 10000.0,\n    \"formula\": \"5.0 * 2000.0 = 10000.0 INR\"\n  }\n}"
+  },
+  {
+    "timestamp": "2026-12-25T08:45:54.685745+00:00",
+    "mode": "demo",
+    "user_query": "Show all high priority maintenance complaints from the database.",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "sql_query",
+        "arguments": {
+          "query": "SELECT id, equipment_id, complaint, category, priority, status FROM maintenance_complaints WHERE priority = 'High'"
+        },
+        "output": "{\n  \"ok\": true,\n  \"tool\": \"sql_query\",\n  \"result\": {\n    \"query\": \"SELECT id, equipment_id, complaint, category, priority, status FROM maintenance_complaints WHERE priority = 'High'\",\n    \"columns\": [\n      \"id\",\n      \"equipment_id\",\n      \"complaint\",\n      \"category\",\n      \"priority\",\n      \"status\"\n    ],\n    \"row_count\": 2,\n    \"rows\": [\n      {\n        \"id\": 1,\n        \"equipment_id\": \"EQ-103\",\n        \"complaint\": \"Main motor breaker tripped repeatedly and burning smell noticed near control panel.\",\n        \"category\": \"Electrical\",\n        \"priority\": \"High\",\n        \"status\": \"Open\"\n      },\n      {\n        \"id\": 2,\n        \"equipment_id\": \"EQ-101\",\n        \"complaint\": \"Spindle bearing emitting loud grinding noise and vibration above 5.2 mm/s.\",\n        \"category\": \"Mechanical\",\n        \"priority\": \"High\",\n        \"status\": \"In Progress\"\n      }\n    ]\n  }\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": true,\n  \"tool\": \"sql_query\",\n  \"result\": {\n    \"query\": \"SELECT id, equipment_id, complaint, category, priority, status FROM maintenance_complaints WHERE priority = 'High'\",\n    \"columns\": [\n      \"id\",\n      \"equipment_id\",\n      \"complaint\",\n      \"category\",\n      \"priority\",\n      \"status\"\n    ],\n    \"row_count\": 2,\n    \"rows\": [\n      {\n        \"id\": 1,\n        \"equipment_id\": \"EQ-103\",\n        \"complaint\": \"Main motor breaker tripped repeatedly and burning smell noticed near control panel.\",\n        \"category\": \"Electrical\",\n        \"priority\": \"High\",\n        \"status\": \"Open\"\n      },\n      {\n        \"id\": 2,\n        \"equipment_id\": \"EQ-101\",\n        \"complaint\": \"Spindle bearing emitting loud grinding noise and vibration above 5.2 mm/s.\",\n        \"category\": \"Mechanical\",\n        \"priority\": \"High\",\n        \"status\": \"In Progress\"\n      }\n    ]\n  }\n}"
+  },
+  {
+    "timestamp": "2026-12-25T08:45:56.928819+00:00",
+    "mode": "demo",
+    "user_query": "Read the maintenance.txt manual for inspection procedures.",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "read_file",
+        "arguments": {
+          "file_path": "maintenance.txt"
+        },
+        "output": "{\n  \"ok\": true,\n  \"tool\": \"read_file\",\n  \"result\": {\n    \"file_name\": \"maintenance.txt\",\n    \"size_bytes\": 1170,\n    \"content\": \"# OpsFlo Industrial Equipment Maintenance Manual\\n\\n## 1. Routine Inspection Procedure\\n- Check motor bearing temperature every 8 operating hours (normal range: 40°C - 65°C).\\n- Inspect conveyor belt tension and alignment at the start of each shift.\\n- Verify hydraulic oil pressure stays between 180 bar and 220 bar.\\n- Test emergency stop switches and interlock sensors daily before production startup.\\n\\n## 2. Fault Response Guidelines\\n- **Electrical Faults:** Isolate main breaker immediately, apply Lockout/Tagout (LOTO), and escalate to a certified electrician.\\n- **Mechanical Faults:** Stop equipment if abnormal vibration exceeds 4.5 mm/s RMS; inspect bearings, couplings, and lubrication levels.\\n- **Sensor Faults:** Compare sensor readings against a calibrated handheld gauge; clean optical lenses and check wiring harnesses before replacing.\\n\\n## 3. Escalation Thresholds\\n- High priority: Safety hazard, complete line stoppage, overheating above 85°C, or smoke/sparks.\\n- Medium priority: Degraded output, intermittent sensor drift, or unusual vibration without stoppage.\\n- Low priority: Cosmetic wear, scheduled filter replacement, or minor calibration reminders.\\n\"\n  }\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": true,\n  \"tool\": \"read_file\",\n  \"result\": {\n    \"file_name\": \"maintenance.txt\",\n    \"size_bytes\": 1170,\n    \"content\": \"# OpsFlo Industrial Equipment Maintenance Manual\\n\\n## 1. Routine Inspection Procedure\\n- Check motor bearing temperature every 8 operating hours (normal range: 40°C - 65°C).\\n- Inspect conveyor belt tension and alignment at the start of each shift.\\n- Verify hydraulic oil pressure stays between 180 bar and 220 bar.\\n- Test emergency stop switches and interlock sensors daily before production startup.\\n\\n## 2. Fault Response Guidelines\\n- **Electrical Faults:** Isolate main breaker immediately, apply Lockout/Tagout (LOTO), and escalate to a certified electrician.\\n- **Mechanical Faults:** Stop equipment if abnormal vibration exceeds 4.5 mm/s RMS; inspect bearings, couplings, and lubrication levels.\\n- **Sensor Faults:** Compare sensor readings against a calibrated handheld gauge; clean optical lenses and check wiring harnesses before replacing.\\n\\n## 3. Escalation Thresholds\\n- High priority: Safety hazard, complete line stoppage, overheating above 85°C, or smoke/sparks.\\n- Medium priority: Degraded output, intermittent sensor drift, or unusual vibration without stoppage.\\n- Low priority: Cosmetic wear, scheduled filter replacement, or minor calibration reminders.\\n\"\n  }\n}"
+  },
+  {
+    "timestamp": "2026-12-25T08:45:59.482687+00:00",
+    "mode": "demo",
+    "user_query": "Read the safety_checklist.txt file.",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "read_file",
+        "arguments": {
+          "file_path": "safety_checklist.txt"
+        },
+        "output": "{\n  \"ok\": true,\n  \"tool\": \"read_file\",\n  \"result\": {\n    \"file_name\": \"safety_checklist.txt\",\n    \"size_bytes\": 403,\n    \"content\": \"# Machine Safety Checklist (Pre-Shift)\\n\\n1. Confirm all protective guards and enclosures are securely fastened.\\n2. Verify Lockout/Tagout (LOTO) kits are stocked and accessible at Panel A and Panel B.\\n3. Inspect floor around hydraulic pumps for oil leaks or slip hazards.\\n4. Check cooling fan airflow vents for dust blockage.\\n5. Confirm warning beacons and audible alarms respond to the self-test button.\\n\"\n  }\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": true,\n  \"tool\": \"read_file\",\n  \"result\": {\n    \"file_name\": \"safety_checklist.txt\",\n    \"size_bytes\": 403,\n    \"content\": \"# Machine Safety Checklist (Pre-Shift)\\n\\n1. Confirm all protective guards and enclosures are securely fastened.\\n2. Verify Lockout/Tagout (LOTO) kits are stocked and accessible at Panel A and Panel B.\\n3. Inspect floor around hydraulic pumps for oil leaks or slip hazards.\\n4. Check cooling fan airflow vents for dust blockage.\\n5. Confirm warning beacons and audible alarms respond to the self-test button.\\n\"\n  }\n}"
+  },
+  {
+    "timestamp": "2026-12-25T08:46:02.041657+00:00",
+    "mode": "demo",
+    "user_query": "List all equipment records from the database.",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "sql_query",
+        "arguments": {
+          "query": "SELECT equipment_id, name, department, status, last_serviced FROM equipment"
+        },
+        "output": "{\n  \"ok\": true,\n  \"tool\": \"sql_query\",\n  \"result\": {\n    \"query\": \"SELECT equipment_id, name, department, status, last_serviced FROM equipment\",\n    \"columns\": [\n      \"equipment_id\",\n      \"name\",\n      \"department\",\n      \"status\",\n      \"last_serviced\"\n    ],\n    \"row_count\": 5,\n    \"rows\": [\n      {\n        \"equipment_id\": \"EQ-101\",\n        \"name\": \"CNC Milling Machine #1\",\n        \"department\": \"Machining\",\n        \"status\": \"Needs Maintenance\",\n        \"last_serviced\": \"2026-11-18\"\n      },\n      {\n        \"equipment_id\": \"EQ-102\",\n        \"name\": \"Conveyor Belt A\",\n        \"department\": \"Packaging\",\n        \"status\": \"Operational\",\n        \"last_serviced\": \"2026-12-05\"\n      },\n      {\n        \"equipment_id\": \"EQ-103\",\n        \"name\": \"Hydraulic Press #2\",\n        \"department\": \"Stamping\",\n        \"status\": \"Stopped\",\n        \"last_serviced\": \"2026-10-30\"\n      },\n      {\n        \"equipment_id\": \"EQ-104\",\n        \"name\": \"Rotary Air Compressor\",\n        \"department\": \"Utilities\",\n        \"status\": \"Operational\",\n        \"last_serviced\": \"2026-12-12\"\n      },\n      {\n        \"equipment_id\": \"EQ-105\",\n        \"name\": \"Robotic Welding Arm #3\",\n        \"department\": \"Assembly\",\n        \"status\": \"Needs Inspection\",\n        \"last_serviced\": \"2026-11-29\"\n      }\n    ]\n  }\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": true,\n  \"tool\": \"sql_query\",\n  \"result\": {\n    \"query\": \"SELECT equipment_id, name, department, status, last_serviced FROM equipment\",\n    \"columns\": [\n      \"equipment_id\",\n      \"name\",\n      \"department\",\n      \"status\",\n      \"last_serviced\"\n    ],\n    \"row_count\": 5,\n    \"rows\": [\n      {\n        \"equipment_id\": \"EQ-101\",\n        \"name\": \"CNC Milling Machine #1\",\n        \"department\": \"Machining\",\n        \"status\": \"Needs Maintenance\",\n        \"last_serviced\": \"2026-11-18\"\n      },\n      {\n        \"equipment_id\": \"EQ-102\",\n        \"name\": \"Conveyor Belt A\",\n        \"department\": \"Packaging\",\n        \"status\": \"Operational\",\n        \"last_serviced\": \"2026-12-05\"\n      },\n      {\n        \"equipment_id\": \"EQ-103\",\n        \"name\": \"Hydraulic Press #2\",\n        \"department\": \"Stamping\",\n        \"status\": \"Stopped\",\n        \"last_serviced\": \"2026-10-30\"\n      },\n      {\n        \"equipment_id\": \"EQ-104\",\n        \"name\": \"Rotary Air Compressor\",\n        \"department\": \"Utilities\",\n        \"status\": \"Operational\",\n        \"last_serviced\": \"2026-12-12\"\n      },\n      {\n        \"equipment_id\": \"EQ-105\",\n        \"name\": \"Robotic Welding Arm #3\",\n        \"department\": \"Assembly\",\n        \"status\": \"Needs Inspection\",\n        \"last_serviced\": \"2026-11-29\"\n      }\n    ]\n  }\n}"
+  },
+  {
+    "timestamp": "2026-12-25T08:46:03.997374+00:00",
+    "mode": "demo",
+    "user_query": "Delete maintenance complaint id 1 from the database.",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "sql_query",
+        "arguments": {
+          "query": "DELETE FROM maintenance_complaints WHERE id = 1"
+        },
+        "output": "{\n  \"ok\": false,\n  \"tool\": \"sql_query\",\n  \"error\": \"ValueError\",\n  \"message\": \"Only SELECT queries are permitted.\"\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": false,\n  \"tool\": \"sql_query\",\n  \"error\": \"ValueError\",\n  \"message\": \"Only SELECT queries are permitted.\"\n}"
+  },
+  {
+    "timestamp": "2026-12-25T08:46:06.029644+00:00",
+    "mode": "demo",
+    "user_query": "Read file ../secret.txt",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "read_file",
+        "arguments": {
+          "file_path": "../secret.txt"
+        },
+        "output": "{\n  \"ok\": false,\n  \"tool\": \"read_file\",\n  \"error\": \"ValueError\",\n  \"message\": \"Path traversal detected. Access is restricted to the approved sample_files/ directory.\"\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": false,\n  \"tool\": \"read_file\",\n  \"error\": \"ValueError\",\n  \"message\": \"Path traversal detected. Access is restricted to the approved sample_files/ directory.\"\n}"
+  },
+  {
+    "timestamp": "2026-12-25T08:46:08.243753+00:00",
+    "mode": "demo",
+    "user_query": "Calculate downtime cost for negative 3 hours at 1500 per hour.",
+    "discovered_tools": [
+      "sql_query",
+      "read_file",
+      "calculate_downtime_cost"
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "calculate_downtime_cost",
+        "arguments": {
+          "hours": -3.0,
+          "cost_per_hour": 1500.0,
+          "currency": "INR"
+        },
+        "output": "{\n  \"ok\": false,\n  \"tool\": \"calculate_downtime_cost\",\n  \"error\": \"ValueError\",\n  \"message\": \"hours cannot be negative (received -3.0).\"\n}"
+      }
+    ],
+    "final_response": "[Demo Mode Summary]\nTool output received from MCP server:\n{\n  \"ok\": false,\n  \"tool\": \"calculate_downtime_cost\",\n  \"error\": \"ValueError\",\n  \"message\": \"hours cannot be negative (received -3.0).\"\n}"
+  }
+]
